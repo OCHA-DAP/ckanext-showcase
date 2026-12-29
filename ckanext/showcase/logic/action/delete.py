@@ -28,7 +28,8 @@ def showcase_delete(context, data_dict):
 
     entity = model.Package.get(id)
 
-    if entity is None:
+    # Changed by HDX - datasets are packages too, they must not be deleted here
+    if entity is None or entity.type != 'showcase':
         raise toolkit.ObjectNotFound
 
     toolkit.check_access('ckanext_showcase_delete', context, data_dict)
