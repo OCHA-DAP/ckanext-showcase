@@ -165,7 +165,7 @@ class ShowcasePlugin(plugins.SingletonPlugin, lib_plugins.DefaultDatasetForm):
 
     def before_dataset_view(self, pkg_dict):
         '''Modify pkg_dict that is sent to templates.'''
-        context = {'user': tk.g.user or tk.g.author}
+        context = {'user': tk.g.user}
 
         return self._add_to_pkg_dict(context, pkg_dict)
 

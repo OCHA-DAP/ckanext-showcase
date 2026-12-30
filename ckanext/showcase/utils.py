@@ -26,7 +26,7 @@ def check_edit_view_auth(id):
     context = {
         'model': model,
         'session': model.Session,
-        'user': tk.g.user or tk.g.author,
+        'user': tk.g.user,
         'auth_user_obj': tk.g.userobj,
         'save': 'save' in tk.request.args,
         'pending': True
@@ -46,7 +46,7 @@ def check_new_view_auth():
     context = {
         'model': model,
         'session': model.Session,
-        'user': tk.g.user or tk.g.author,
+        'user': tk.g.user,
         'auth_user_obj': tk.g.userobj,
         'save': 'save' in tk.request.args
     }
@@ -67,7 +67,7 @@ def read_view(id):
     context = {
         'model': model,
         'session': model.Session,
-        'user': tk.g.user or tk.g.author,
+        'user': tk.g.user,
         'for_view': True,
         'auth_user_obj': tk.g.userobj
     }
@@ -99,7 +99,7 @@ def manage_datasets_view(id):
     context = {
         'model': model,
         'session': model.Session,
-        'user': tk.g.user or tk.g.author
+        'user': tk.g.user
     }
     data_dict = {'id': id}
 
@@ -275,7 +275,7 @@ def _add_dataset_search(showcase_id, showcase_name):
         context = {
             'model': model,
             'session': model.Session,
-            'user': tk.g.user or tk.g.author,
+            'user': tk.g.user,
             'for_view': True,
             'auth_user_obj': tk.g.userobj
         }
@@ -403,7 +403,7 @@ def delete_view(id):
     context = {
         'model': model,
         'session': model.Session,
-        'user': tk.g.user or tk.g.author,
+        'user': tk.g.user,
         'auth_user_obj': tk.g.userobj
     }
 
@@ -434,7 +434,7 @@ def dataset_showcase_list(id):
     context = {
         'model': model,
         'session': model.Session,
-        'user': tk.g.user or tk.g.author,
+        'user': tk.g.user,
         'for_view': True,
         'auth_user_obj': tk.g.userobj
     }
@@ -512,7 +512,7 @@ def manage_showcase_admins():
     context = {
         'model': model,
         'session': model.Session,
-        'user': tk.g.user or tk.g.author
+        'user': tk.g.user
     }
 
     try:
@@ -554,7 +554,7 @@ def remove_showcase_admin():
     context = {
         'model': model,
         'session': model.Session,
-        'user': tk.g.user or tk.g.author
+        'user': tk.g.user
     }
 
     try:
